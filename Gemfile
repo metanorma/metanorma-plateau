@@ -6,10 +6,12 @@ git_source(:github) { |repo| "https://github.com/#{repo}" }
 
 gemspec
 
-# The ja-en availability delta needs the fixed extends merge
-# (delta labels win per key) shipped in relaton-render alpha.32;
-# resolve in CI; relaton-render 3.0.0 final carries it
-gem "relaton-render", "~> 3.0"
+# relaton-render was consolidated into the relaton gem (relaton 3.1.x
+# ships lib/relaton/render): the standalone gem's copy shadows the
+# consolidated render entry, which is the one that defines
+# Relaton::Render::Unrenderable — the marker render_all's batch rescue
+# needs to skip unrenderable bibitems; without it the rescue itself
+# raises NameError
 
 gem "gem-release"
 

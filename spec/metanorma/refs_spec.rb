@@ -58,15 +58,19 @@ RSpec.describe Metanorma::Plateau do
 
 
     INPUT
+    # The sort keys (metanorma-iso#sort_biblio_key) are unchanged; ref4's
+    # PLATEAU Handbook #11 1.0 is no longer in relaton-data-plateau, so
+    # the fuzzy fallback resolves it to Handbook #06 1.0, which carries
+    # the rank-1 publisher and sorts first
     out = Nokogiri::XML(Asciidoctor.convert(input, *OPTIONS))
     expect(out.xpath("//xmlns:references/xmlns:bibitem/@anchor")
       .map(&:value))
-      .to eq ["ref1", "ref3", "ref6", "ref5", "ref2", "ref4"]
+      .to eq ["ref4", "ref1", "ref3", "ref6", "ref5", "ref2"]
 
     out = Nokogiri::XML(Asciidoctor.convert(input
       .sub("== Bibliography", "== Normative References"), *OPTIONS))
     expect(out.xpath("//xmlns:references/xmlns:bibitem/@anchor")
       .map(&:value))
-      .to eq ["ref1", "ref5", "ref3", "ref6", "ref2", "ref4"]
+      .to eq ["ref4", "ref1", "ref5", "ref3", "ref6", "ref2"]
   end
 end
