@@ -13,4 +13,6 @@ gem "relaton-render", "~> 3.0"
 
 gem "gem-release"
 
+gem "kaleidl", "~> 0.1" # LADL label-style profile engine (metanorma-document#215 item 5)
+
 eval_gemfile("Gemfile.devel") rescue nil
