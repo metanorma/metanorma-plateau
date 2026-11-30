@@ -1,5 +1,4 @@
 require "japanese_calendar"
-require "twitter_cldr"
 
 module IsoDoc
   module Plateau
