@@ -406,6 +406,9 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
+    # The table-footnote reference hrefs are single-sourced with the
+    # footnote body ids (fn:<id>, IsoDoc::Function::Footnotes#fn_body_id):
+    # each anchor must target its body's actual fn:-prefixed id
     html = <<~OUTPUT
           #{HTML_HDR}
                  <br/>
@@ -432,7 +435,7 @@ RSpec.describe IsoDoc do
                                   Table 1-1 — Repeatability and reproducibility of
                                   <i>husked</i>
                                   rice yield
-                                  <a href="#tableD-11" class="TableFootnoteRef">1)</a>
+                                  <a href="#fn:tableD-11" class="TableFootnoteRef">1)</a>
                                </p>
                             </td>
                          </tr>
@@ -444,11 +447,11 @@ RSpec.describe IsoDoc do
                             <td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Arborio</td>
                             <td style="text-align:center;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">
                                Drago
-                               <a href="#tableD-1a" class="TableFootnoteRef">a)</a>
+                               <a href="#fn:tableD-1a" class="TableFootnoteRef">a)</a>
                             </td>
                             <td style="text-align:center;vertical-align:bottom;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">
                                Balilla
-                               <a href="#tableD-1a" class="TableFootnoteRef">a)</a>
+                               <a href="#fn:tableD-1a" class="TableFootnoteRef">a)</a>
                             </td>
                             <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Thaibonnet</td>
                          </tr>
@@ -910,7 +913,7 @@ RSpec.describe IsoDoc do
                                   　 表 1-1 — Repeatability and reproducibility of
                                   <i>husked</i>
                                   rice yield
-                                  <a href="#tableD-11" class="TableFootnoteRef">1)</a>
+                                  <a href="#fn:tableD-11" class="TableFootnoteRef">1)</a>
                                </p>
                             </td>
                          </tr>
@@ -922,11 +925,11 @@ RSpec.describe IsoDoc do
                             <td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Arborio</td>
                             <td style="text-align:center;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">
                                Drago
-                               <a href="#tableD-1a" class="TableFootnoteRef">a)</a>
+                               <a href="#fn:tableD-1a" class="TableFootnoteRef">a)</a>
                             </td>
                             <td style="text-align:center;vertical-align:bottom;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">
                                Balilla
-                               <a href="#tableD-1a" class="TableFootnoteRef">a)</a>
+                               <a href="#fn:tableD-1a" class="TableFootnoteRef">a)</a>
                             </td>
                             <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Thaibonnet</td>
                          </tr>
