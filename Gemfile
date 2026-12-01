@@ -15,12 +15,6 @@ gemspec
 
 gem "gem-release"
 
-# metanorma-iso (front_id.rb) requires twitter_cldr without declaring it;
-# isodoc 3.7.30 and isodoc-i18n 1.5.5 dropped it from the dependency
-# graph in favor of rhoella-cldr, so the dev bundle must carry it until
-# metanorma-iso declares or retires the require
-gem "twitter_cldr"
-
 gem "kaleidl", "~> 0.1" # LADL label-style profile engine (metanorma-document#215 item 5)
 
 eval_gemfile("Gemfile.devel") rescue nil
