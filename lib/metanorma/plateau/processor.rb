@@ -19,7 +19,10 @@ module Metanorma
       def fonts_manifest
         {
           "Yu Gothic" => nil,
-          "Noto Sans Condensed" => nil,
+          # the condensed family at the weights its stylesheets ask; the
+          # light cut does not join the family's locate, so it stays the
+          # named family the formula ships
+          "Noto Sans Condensed" => [400, 700],
           "Noto Sans Condensed Light" => nil,
           "Noto Sans CJK JP" => nil,
           "STIX Two Math" => nil,
