@@ -1376,7 +1376,7 @@ RSpec.describe IsoDoc do
     OUTPUT
 
     issn_ja = <<~OUTPUT
-      <formattedref>Aluffi P.、 Anderson D.、 Hering M.、 Mustaţă M.、 Payne S. （編）　『Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday』　「London Mathematical Society Lecture Note Series （N.S.）」　2022、巻1, 7号、 89〜112頁</formattedref>
+      <formattedref>Aluffi P.、 Anderson D.、 Hering M.、 Mustaţă M.、 Payne S. （編）　『Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday』　「London Mathematical Society Lecture Note Series （N.S.）」　2022、巻1、 7号、 89〜112頁</formattedref>
     OUTPUT
 
     pres_output = Nokogiri::XML(IsoDoc::Plateau::PresentationXMLConvert
