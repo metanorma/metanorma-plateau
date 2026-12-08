@@ -499,7 +499,7 @@ RSpec.describe IsoDoc do
              </bibitem>
              <bibitem id="A" anchor="A" type="inbook">
                <biblio-tag>[2]<tab/></biblio-tag>
-               <formattedref>Wozniak S., Jobs S. and Hoover J.E. <em>Work</em> . Collected Essays UNICEF). 第4版. (Bibliographers Anonymous). Geneva: International Standardization Organization. 1996. vol. 4 p. 19. Available at: <span class="biburl"><fmt-link target="http://www.example.com">http://www.example.com</fmt-link></span></formattedref>
+               <formattedref>Wozniak S., Jobs S. and Hoover J.E. <em>Work</em> . Collected Essays UNICEF). 第4版. (Bibliographers Anonymous). Geneva: International Standardization Organization. 1996. vol. 4, p. 19. Available at: <span class="biburl"><fmt-link target="http://www.example.com">http://www.example.com</fmt-link></span></formattedref>
                <title>
                  <em>Work</em>
                </title>
@@ -945,7 +945,7 @@ RSpec.describe IsoDoc do
              </bibitem>
              <bibitem id="A" anchor="A" type="inbook">
                <biblio-tag>[2]<tab/></biblio-tag>
-               <formattedref>Wozniak S., Jobs S., Hoover J.E. <em>Work</em> . Collected Essays UNICEF）. 第4版. （Bibliographers Anonymous）. Geneva： International Standardization Organization. 1996. 巻4 19頁. 入手先： <span class="biburl"><fmt-link target="http://www.example.com">http://www.example.com</fmt-link></span></formattedref>
+               <formattedref>Wozniak S.、Jobs S.、Hoover J.E.. <em>Work</em> . Collected Essays UNICEF）. 第4版. （Bibliographers Anonymous）. Geneva：International Standardization Organization. 1996. 巻4、19頁. 入手先： <span class="biburl"><fmt-link target="http://www.example.com">http://www.example.com</fmt-link></span></formattedref>
                <title>
                  <em>Work</em>
                </title>
@@ -1049,7 +1049,7 @@ RSpec.describe IsoDoc do
              </bibitem>
              <bibitem type="article" id="ISSN">
                <biblio-tag>[3]<tab/></biblio-tag>
-               <formattedref>Aluffi P., Anderson D., Hering M., Mustaţă M., Payne S. （編）. Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday. London Mathematical Society Lecture Note Series （N.S.）. 2022, 巻1, 7号, 89〜112頁<note type="display" id="_" autonum="1"><fmt-name id="_"><span class="fmt-caption-label"><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></span><span class="fmt-label-delim"><tab/></span></fmt-name><fmt-xref-label><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></fmt-xref-label><fmt-xref-label container="ISSN"><span class="fmt-xref-container"><span class="fmt-xref-container"><semx element="references" source="_">Bibliography</semx></span><span class="fmt-conn">の</span>［3］</span><span class="fmt-conn">の</span><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></fmt-xref-label><semx element="note" source="_"><p>This is an annotation of document ISSN.</p></semx></note>
+               <formattedref>Aluffi P.、Anderson D.、Hering M.、Mustaţă M.、Payne S. （編）. Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday. London Mathematical Society Lecture Note Series （N.S.）. 2022, 巻1、7号、89～112頁<note type="display" id="_" autonum="1"><fmt-name id="_"><span class="fmt-caption-label"><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></span><span class="fmt-label-delim"><tab/></span></fmt-name><fmt-xref-label><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></fmt-xref-label><fmt-xref-label container="ISSN"><span class="fmt-xref-container"><span class="fmt-xref-container"><semx element="references" source="_">Bibliography</semx></span><span class="fmt-conn">の</span>［3］</span><span class="fmt-conn">の</span><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">1</semx></fmt-xref-label><semx element="note" source="_"><p>This is an annotation of document ISSN.</p></semx></note>
        <note type="display" id="_" autonum="2"><fmt-name id="_"><span class="fmt-caption-label"><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">2</semx></span><span class="fmt-label-delim"><tab/></span></fmt-name><fmt-xref-label><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">2</semx></fmt-xref-label><fmt-xref-label container="ISSN"><span class="fmt-xref-container"><span class="fmt-xref-container"><semx element="references" source="_">Bibliography</semx></span><span class="fmt-conn">の</span>［3］</span><span class="fmt-conn">の</span><span class="fmt-element-name">注記</span> <semx element="autonum" source="_">2</semx></fmt-xref-label><semx element="note" source="_"><p>This is another annotation of document ISSN.</p></semx></note>
        </formattedref>
                <title>Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday</title>
@@ -1372,11 +1372,11 @@ RSpec.describe IsoDoc do
       .to be_xml_equivalent_to (issn_ja)
 
     issn_en = <<~OUTPUT
-      <formattedref>Aluffi P., Anderson D., Hering M., Mustaţă M., Payne S. （編）. Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday. London Mathematical Society Lecture Note Series （N.S.）. 2022, 巻1, 7号, 89〜112頁</formattedref>
+      <formattedref>Aluffi P.、Anderson D.、Hering M.、Mustaţă M.、Payne S. （編）. Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday. London Mathematical Society Lecture Note Series （N.S.）. 2022, 巻1、7号、89～112頁</formattedref>
     OUTPUT
 
     issn_ja = <<~OUTPUT
-      <formattedref>Aluffi P.、 Anderson D.、 Hering M.、 Mustaţă M.、 Payne S. （編）　『Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday』　「London Mathematical Society Lecture Note Series （N.S.）」　2022、巻1、 7号、 89〜112頁</formattedref>
+      <formattedref>Aluffi P.、Anderson D.、Hering M.、Mustaţă M.、Payne S. （編）　『Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday』　「London Mathematical Society Lecture Note Series （N.S.）」　2022、巻1、7号、89～112頁</formattedref>
     OUTPUT
 
     pres_output = Nokogiri::XML(IsoDoc::Plateau::PresentationXMLConvert
