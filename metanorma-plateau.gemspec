@@ -30,6 +30,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
   spec.add_dependency "metanorma-jis", ">= 1.1.6"
+  spec.add_runtime_dependency "relaton", ">= 3.1.35"
 
   spec.add_development_dependency "debug"
   spec.add_development_dependency "guard", "~> 2.14"
