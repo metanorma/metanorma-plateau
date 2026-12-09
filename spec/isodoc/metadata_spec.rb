@@ -131,7 +131,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
   INPUT
 
   it "processes IsoXML metadata" do
-    c = IsoDoc::Plateau::HtmlConvert.new({})
+    c = IsoDoc::Plateau::XrefHost.new({})
     _ = c.convert_init(<<~INPUT, "test", false)
       <iso-standard xmlns="http://riboseinc.com/isoxml">
     INPUT
@@ -178,7 +178,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
         updateddate: "2000-01-01" }
     expect(metadata(c.info(Nokogiri::XML(input),
                            nil))).to eq output
-    c = IsoDoc::Plateau::HtmlConvert.new({})
+    c = IsoDoc::Plateau::XrefHost.new({})
     _ = c.convert_init(<<~INPUT, "test", false)
       <iso-standard xmlns="http://riboseinc.com/isoxml">
        <bibdata>
