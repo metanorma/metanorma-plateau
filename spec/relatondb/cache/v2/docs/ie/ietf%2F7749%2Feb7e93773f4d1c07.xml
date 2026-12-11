@@ -1,0 +1,74 @@
+<bibdata type="standard" schema-version="v1.5.6">
+  <fetched>2026-11-06</fetched>
+  <title type="main">The "xml2rfc" Version 2 Vocabulary</title>
+  <uri type="src">https://www.rfc-editor.org/info/rfc7749</uri>
+  <docidentifier type="IETF" primary="true">RFC 7749</docidentifier>
+  <docidentifier type="DOI">10.17487/RFC7749</docidentifier>
+  <docnumber>RFC7749</docnumber>
+  <date type="published">
+    <on>2016-02</on>
+  </date>
+  <contributor>
+    <role type="author"/>
+    <person>
+      <name>
+        <forename language="en" script="Latn" initial="J"/>
+        <formatted-initials language="en" script="Latn">J.</formatted-initials>
+        <surname language="en" script="Latn">Reschke</surname>
+        <completename language="en" script="Latn">J. Reschke</completename>
+      </name>
+    </person>
+  </contributor>
+  <contributor>
+    <role type="publisher"/>
+    <organization>
+      <name language="en">RFC Publisher</name>
+    </organization>
+  </contributor>
+  <contributor>
+    <role type="authorizer"/>
+    <organization>
+      <name language="en">RFC Series</name>
+    </organization>
+  </contributor>
+  <language>en</language>
+  <script>Latn</script>
+  <abstract language="en" script="Latn">
+    <p>This document defines the "xml2rfc" version 2 vocabulary: an XML-based language used for writing RFCs and Internet-Drafts.</p>
+    <p>Version 2 represents the state of the vocabulary (as implemented by several tools and as used by the RFC Editor) around 2014.</p>
+    <p>This document obsoletes RFC 2629.</p>
+  </abstract>
+  <status>
+    <stage>INFORMATIONAL</stage>
+  </status>
+  <relation type="obsoletedBy">
+    <bibitem>
+      <formattedref>RFC7991</formattedref>
+      <docidentifier type="IETF" primary="true">RFC7991</docidentifier>
+    </bibitem>
+  </relation>
+  <series>
+    <title>RFC</title>
+    <number>7749</number>
+  </series>
+  <keyword>
+    <vocab>XML</vocab>
+  </keyword>
+  <keyword>
+    <vocab>IETF</vocab>
+  </keyword>
+  <keyword>
+    <vocab>RFC</vocab>
+  </keyword>
+  <keyword>
+    <vocab>Internet-Draft</vocab>
+  </keyword>
+  <keyword>
+    <vocab>Vocabulary</vocab>
+  </keyword>
+  <ext schema-version="v1.1.2">
+    <doctype>rfc</doctype>
+    <flavor>ietf</flavor>
+    <stream>IAB</stream>
+  </ext>
+</bibdata>

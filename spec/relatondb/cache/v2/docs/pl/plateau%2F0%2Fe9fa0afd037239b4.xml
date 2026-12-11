@@ -1,0 +1,45 @@
+<bibdata type="standard" schema-version="v1.5.6">
+  <title language="ja" script="Jpan" type="main">3D都市モデルを活用した自動運転車両の自己位置推定技術検証レポート</title>
+  <uri type="pdf">https://www.mlit.go.jp/plateau/file/libraries/doc/plateau_tech_doc_0000_ver01.pdf</uri>
+  <docidentifier type="PLATEAU" primary="true">PLATEAU Technical Report #00</docidentifier>
+  <docnumber>Technical Report #00</docnumber>
+  <date type="published">
+    <on>2022-03-29</on>
+  </date>
+  <contributor>
+    <role type="publisher"/>
+    <organization>
+      <name language="ja" script="Jpan">国土交通省</name>
+      <name language="en" script="Latn">Japanese Ministry of Land, Infrastructure, Transport and Tourism</name>
+      <abbreviation>MLIT</abbreviation>
+    </organization>
+  </contributor>
+  <edition number="1.0">1.0</edition>
+  <abstract language="ja" script="Jpan">自動運転車両の自己位置推定システム開発実証の技術資料（2021年度）</abstract>
+  <keyword>
+    <vocab>2021年度</vocab>
+  </keyword>
+  <keyword>
+    <vocab>Unity</vocab>
+  </keyword>
+  <keyword>
+    <vocab>VPS</vocab>
+  </keyword>
+  <keyword>
+    <vocab>自律運航</vocab>
+  </keyword>
+  <depiction scope="cover">
+    <image src="https://www.mlit.go.jp//plateau/uploads/2022/03/plateau_tech_doc_0000_ver01-1-scaled.jpeg" mimetype="image/jpeg"/>
+  </depiction>
+  <ext schema-version="v0.1.0">
+    <doctype>technical-report</doctype>
+    <subdoctype>Use Case</subdoctype>
+    <flavor>plateau</flavor>
+    <structuredidentifier type="Technical Report">
+      <agency>PLATEAU</agency>
+      <class>Use Case</class>
+      <docnumber>00</docnumber>
+    </structuredidentifier>
+    <filesize>19098957</filesize>
+  </ext>
+</bibdata>

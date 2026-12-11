@@ -1,0 +1,213 @@
+<bibdata type="standard" schema-version="v1.5.6">
+  <fetched>2026-11-06</fetched>
+  <title language="en" script="Latn" type="title-main">Code for individual languages and language groups</title>
+  <title language="en" script="Latn" type="main">Code for individual languages and language groups</title>
+  <title language="fr" script="Latn" type="title-main">Code pour les langues individuelles et les groupes de langues</title>
+  <title language="fr" script="Latn" type="main">Code pour les langues individuelles et les groupes de langues</title>
+  <uri type="src">https://www.iso.org/standard/74575.html</uri>
+  <uri type="obp">https://www.iso.org/obp/ui/en/#!iso:std:74575:en</uri>
+  <uri type="rss">https://www.iso.org/contents/data/standard/07/45/74575.detail.rss</uri>
+  <docidentifier type="ISO" primary="true">ISO 639</docidentifier>
+  <docidentifier type="iso-reference">ISO 639(E)</docidentifier>
+  <docidentifier type="URN">urn:iso:std:iso:639</docidentifier>
+  <docnumber>639</docnumber>
+  <contributor>
+    <role type="publisher"/>
+    <organization>
+      <name>International Organization for Standardization</name>
+      <abbreviation>ISO</abbreviation>
+      <uri>www.iso.org</uri>
+    </organization>
+  </contributor>
+  <contributor>
+    <role type="author">
+      <description>committee</description>
+    </role>
+    <organization>
+      <name>International Organization for Standardization</name>
+      <subdivision type="technical-committee" subtype="TC">
+        <name>Terminology workflow and language coding</name>
+        <identifier>ISO/TC 37/SC 2</identifier>
+      </subdivision>
+      <abbreviation>ISO</abbreviation>
+    </organization>
+  </contributor>
+  <edition>2</edition>
+  <language>en</language>
+  <script>Latn</script>
+  <status>
+    <stage>60</stage>
+    <substage>60</substage>
+  </status>
+  <copyright>
+    <from>2023</from>
+    <owner>
+      <organization>
+        <name>ISO</name>
+      </organization>
+    </owner>
+  </copyright>
+  <relation type="obsoletes">
+    <bibitem>
+      <formattedref>ISO 639-2:1998</formattedref>
+      <docidentifier type="ISO" primary="true">ISO 639-2:1998</docidentifier>
+      <date type="published">
+        <on>1998-10-22</on>
+      </date>
+    </bibitem>
+  </relation>
+  <relation type="obsoletes">
+    <bibitem>
+      <formattedref>ISO 639-5:2008</formattedref>
+      <docidentifier type="ISO" primary="true">ISO 639-5:2008</docidentifier>
+      <date type="published">
+        <on>2008-05-15</on>
+      </date>
+    </bibitem>
+  </relation>
+  <relation type="obsoletes">
+    <bibitem>
+      <formattedref>ISO 639-3:2007</formattedref>
+      <docidentifier type="ISO" primary="true">ISO 639-3:2007</docidentifier>
+      <date type="published">
+        <on>2007-02-05</on>
+      </date>
+    </bibitem>
+  </relation>
+  <relation type="obsoletes">
+    <bibitem>
+      <formattedref>ISO 639-4:2010</formattedref>
+      <docidentifier type="ISO" primary="true">ISO 639-4:2010</docidentifier>
+      <date type="published">
+        <on>2010-07-16</on>
+      </date>
+    </bibitem>
+  </relation>
+  <relation type="obsoletes">
+    <bibitem>
+      <formattedref>ISO 639-1:2002</formattedref>
+      <docidentifier type="ISO" primary="true">ISO 639-1:2002</docidentifier>
+      <date type="published">
+        <on>2002-07-18</on>
+      </date>
+    </bibitem>
+  </relation>
+  <relation type="instanceOf">
+    <bibitem type="standard">
+      <title language="en" script="Latn" type="title-main">Code for individual languages and language groups</title>
+      <title language="en" script="Latn" type="main">Code for individual languages and language groups</title>
+      <title language="fr" script="Latn" type="title-main">Code pour les langues individuelles et les groupes de langues</title>
+      <title language="fr" script="Latn" type="main">Code pour les langues individuelles et les groupes de langues</title>
+      <uri type="src">https://www.iso.org/standard/74575.html</uri>
+      <uri type="obp">https://www.iso.org/obp/ui/en/#!iso:std:74575:en</uri>
+      <uri type="rss">https://www.iso.org/contents/data/standard/07/45/74575.detail.rss</uri>
+      <docidentifier type="ISO" primary="true">ISO 639:2023</docidentifier>
+      <docidentifier type="iso-undated">ISO 639</docidentifier>
+      <docidentifier type="iso-reference">ISO 639:2023(E)</docidentifier>
+      <docidentifier type="URN">urn:iso:std:iso:639</docidentifier>
+      <docnumber>639</docnumber>
+      <date type="published">
+        <on>2023-11-08</on>
+      </date>
+      <contributor>
+        <role type="publisher"/>
+        <organization>
+          <name>International Organization for Standardization</name>
+          <abbreviation>ISO</abbreviation>
+          <uri>www.iso.org</uri>
+        </organization>
+      </contributor>
+      <contributor>
+        <role type="author">
+          <description>committee</description>
+        </role>
+        <organization>
+          <name>International Organization for Standardization</name>
+          <subdivision type="technical-committee" subtype="TC">
+            <name>Terminology workflow and language coding</name>
+            <identifier>ISO/TC 37/SC 2</identifier>
+          </subdivision>
+          <abbreviation>ISO</abbreviation>
+        </organization>
+      </contributor>
+      <edition>2</edition>
+      <language>en</language>
+      <script>Latn</script>
+      <abstract language="en" script="Latn">This document specifies the ISO 639 language code and establishes the harmonized terminology and general principles of language coding. It provides rules for the selection, formation, presentation and use of language identifiers as well as language reference names. It also gives provisions (i.e. principles, rules and guidelines) for the selection, formation and presentation of language names in English and French. Furthermore, it introduces provisions for the adoption of standardized language code elements using language names other than English or French. NOTE English, French and Russian are the official ISO languages. In addition, this document gives guidance on the use of language identifiers and describes their possible combination with identifiers of other codes. Specifically excluded from the ISO 639 language code are reconstructed languages or formal languages, such as computer programming languages and markup languages. The ISO 639 language code is maintained by the ISO 639 Maintenance Agency (ISO 639/MA) (see Annex B).</abstract>
+      <status>
+        <stage>60</stage>
+        <substage>60</substage>
+      </status>
+      <copyright>
+        <from>2023</from>
+        <owner>
+          <organization>
+            <name>ISO</name>
+          </organization>
+        </owner>
+      </copyright>
+      <relation type="obsoletes">
+        <bibitem>
+          <formattedref>ISO 639-2:1998</formattedref>
+          <docidentifier type="ISO" primary="true">ISO 639-2:1998</docidentifier>
+          <date type="published">
+            <on>1998-10-22</on>
+          </date>
+        </bibitem>
+      </relation>
+      <relation type="obsoletes">
+        <bibitem>
+          <formattedref>ISO 639-5:2008</formattedref>
+          <docidentifier type="ISO" primary="true">ISO 639-5:2008</docidentifier>
+          <date type="published">
+            <on>2008-05-15</on>
+          </date>
+        </bibitem>
+      </relation>
+      <relation type="obsoletes">
+        <bibitem>
+          <formattedref>ISO 639-3:2007</formattedref>
+          <docidentifier type="ISO" primary="true">ISO 639-3:2007</docidentifier>
+          <date type="published">
+            <on>2007-02-05</on>
+          </date>
+        </bibitem>
+      </relation>
+      <relation type="obsoletes">
+        <bibitem>
+          <formattedref>ISO 639-4:2010</formattedref>
+          <docidentifier type="ISO" primary="true">ISO 639-4:2010</docidentifier>
+          <date type="published">
+            <on>2010-07-16</on>
+          </date>
+        </bibitem>
+      </relation>
+      <relation type="obsoletes">
+        <bibitem>
+          <formattedref>ISO 639-1:2002</formattedref>
+          <docidentifier type="ISO" primary="true">ISO 639-1:2002</docidentifier>
+          <date type="published">
+            <on>2002-07-18</on>
+          </date>
+        </bibitem>
+      </relation>
+      <place>
+        <city>Geneva</city>
+      </place>
+    </bibitem>
+  </relation>
+  <place>
+    <city>Geneva</city>
+  </place>
+  <ext schema-version="v1.1.2">
+    <doctype>international-standard</doctype>
+    <flavor>iso</flavor>
+    <ics>
+      <code>01.140.20</code>
+      <text>Information sciences</text>
+    </ics>
+    <structuredidentifier type="ISO">
+      <project-number>74575</project-number>
+    </structuredidentifier>
+  </ext>
+</bibdata>

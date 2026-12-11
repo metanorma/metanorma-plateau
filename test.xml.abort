@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="1.3.2" schema-version="v2.2.0" flavor="plateau">
+<bibdata type="standard"><contributor><role type="author"/><organization>
+<name language="ja">国土交通省</name>
+
+<name language="en">Ministry of Land, Infrastructure, Transport and Tourism</name>
+<abbreviation>MLIT</abbreviation></organization></contributor><contributor><role type="publisher"/><organization>
+<name language="ja">国土交通省</name>
+
+<name language="en">Ministry of Land, Infrastructure, Transport and Tourism</name>
+<abbreviation>MLIT</abbreviation></organization></contributor><language>ja</language><script>Jpan</script><status><stage>60</stage></status><copyright><from>2026</from><owner><organization>
+<name language="ja">国土交通省</name>
+
+<name language="en">Ministry of Land, Infrastructure, Transport and Tourism</name>
+<abbreviation>MLIT</abbreviation></organization></owner></copyright><ext><doctype>standard</doctype><flavor>plateau</flavor></ext></bibdata><metanorma-extension><semantic-metadata><stage-published>true</stage-published></semantic-metadata>
+<presentation-metadata><toc-heading-levels>2</toc-heading-levels><html-toc-heading-levels>2</html-toc-heading-levels><doc-toc-heading-levels>3</doc-toc-heading-levels><pdf-toc-heading-levels>3</pdf-toc-heading-levels></presentation-metadata></metanorma-extension>
+<sections><p id="_b89a9b50-e053-9562-d08e-e6a1d8935032">text</p>
+</sections>
+<colophon><clause id="_7310c164-f347-4f23-55c7-cc2ebb140d6b" inline-header="false" obligation="normative"><p id="_e7134073-78ac-8c87-be3b-2ad9a0bc42de" anchor="_colophon_title">　<span class="colophon_edition"/></p>
+
+<p id="_6fc96b0e-5ea2-03dc-ba15-4e634cd94e73" anchor="_colophon_author">国土交通省</p>
+</clause></colophon></metanorma>
