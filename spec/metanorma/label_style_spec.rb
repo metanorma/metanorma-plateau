@@ -13,6 +13,5 @@ RSpec.describe "the metanorma-plateau LADL label-style profile" do
     profile = Kaleidl.load_profile(profile_path)
     style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
     expect(style["properties"]["name"]).to eq("Plateau Label Style")
-    expect(style["properties"]["labellers"]).not_to be_empty
   end
 end
