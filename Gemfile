@@ -17,4 +17,8 @@ gem "gem-release"
 
 gem "kaleidl", "~> 0.1" # LADL label-style profile engine (metanorma-document#215 item 5)
 
+# released jis 1.2.10 predates the metanorma ~> 3.0.1 migration;
+# the migrated chore branch serves until the post-migration release.
+gem "metanorma-jis", "~> 1.2.10"
+
 eval_gemfile("Gemfile.devel") rescue nil
