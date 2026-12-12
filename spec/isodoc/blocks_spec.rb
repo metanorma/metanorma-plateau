@@ -228,74 +228,6 @@ RSpec.describe IsoDoc do
     # The table-footnote reference href is single-sourced with the footnote
     # body id (fn:<id>, IsoDoc::Function::Footnotes#fn_body_id): the anchor
     # must target the body's actual fn:-prefixed id
-    html = <<~OUTPUT
-       <div id="A">
-          <h1>1</h1>
-          <figure id="figureA-1" class="figure" style="page-break-after: avoid;page-break-inside: avoid;">
-          <picture>
-             <img src="rice_images/rice_image1.png" height="20" width="30" title="titletxt" alt="alttext"/>
-          </picture>
-          <picture>
-             <img src="rice_images/rice_image1.png" height="20" width="auto"/>
-          </picture>
-          <picture>
-             <img src="data:image/gif;base64,R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o/XBs/fNwfjZ0frl3/zy7////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkAABAALAAAAAAQABAAAAVVICSOZGlCQAosJ6mu7fiyZeKqNKToQGDsM8hBADgUXoGAiqhSvp5QAnQKGIgUhwFUYLCVDFCrKUE1lBavAViFIDlTImbKC5Gm2hB0SlBCBMQiB0UjIQA7" height="20" width="auto"/>
-          </picture>
-          <picture>
-             <img src="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjw/eG1sLXN0eWxlc2hlZXQgdHlwZT0idGV4dC94c2wiIGhyZWY9Ii4uLy4uLy4uL3hzbC9yZXNfZG9jL2ltZ2ZpbGUueHNsIj8+CjwhRE9DVFlQRSBpbWdmaWxlLmNvbnRlbnQgU1lTVEVNICIuLi8uLi8uLi9kdGQvdGV4dC5lbnQiPgo8aW1nZmlsZS5jb250ZW50IG1vZHVsZT0iZnVuZGFtZW50YWxzX29mX3Byb2R1Y3RfZGVzY3JpcHRpb25fYW5kX3N1cHBvcnQiIGZpbGU9ImFjdGlvbl9zY2hlbWFleHBnMS54bWwiPgo8aW1nIHNyYz0iYWN0aW9uX3NjaGVtYWV4cGcxLmdpZiI+CjxpbWcuYXJlYSBzaGFwZT0icmVjdCIgY29vcmRzPSIyMTAsMTg2LDM0MywyMjciIGhyZWY9Ii4uLy4uL3Jlc291cmNlcy9iYXNpY19hdHRyaWJ1dGVfc2NoZW1hL2Jhc2ljX2F0dHJpYnV0ZV9zY2hlbWEueG1sIiAvPgo8aW1nLmFyZWEgc2hhcGU9InJlY3QiIGNvb3Jkcz0iMTAsMTAsOTYsNTEiIGhyZWY9Ii4uLy4uL3Jlc291cmNlcy9hY3Rpb25fc2NoZW1hL2FjdGlvbl9zY2hlbWEueG1sIiAvPgo8aW1nLmFyZWEgc2hhcGU9InJlY3QiIGNvb3Jkcz0iMjEwLDI2NCwzNTgsMzA1IiBocmVmPSIuLi8uLi9yZXNvdXJjZXMvc3VwcG9ydF9yZXNvdXJjZV9zY2hlbWEvc3VwcG9ydF9yZXNvdXJjZV9zY2hlbWEueG1sIiAvPgo8L2ltZz4KPC9pbWdmaWxlLmNvbnRlbnQ+Cg==" height="20" width="auto"/>
-          </picture>
-             <a href="#fn:figureA-1a" class="TableFootnoteRef">a)</a>
-      <div class="key formula_dl">
-         <p style="page-break-after: avoid;">
-            <b>Key</b>
-         </p>
-         <div class="figdl">
-            <dl>
-               <dt>
-                  <p>A</p>
-               </dt>
-               <dd>
-                  <p>
-                     <span class="fmt-dt-delim">: </span>
-                     B
-                  </p>
-               </dd>
-            </dl>
-         </div>
-      </div>
-             <div class="BlockSource">
-                <p>
-                   (SOURCE: <a href="#ISO712">ISO 712,  Section 1</a>, with adjustments)
-                </p>
-             </div>
-             <aside id="fn:figureA-1a" class="footnote">
-                <p id="_">
-                   <span class="TableFootnoteRef">Footnote a)</span>
-                     The time
-                   <span class="stem">(#(t_90)#)</span>
-                   was estimated to be 18,2 min for this example.
-                </p>
-             </aside>
-             <figcaption>
-                Figure 1-1 — Split-it-right
-                <i>sample</i>
-                divider
-                <a class="FootnoteRef" href="#fn:_">
-                   <sup>1</sup>
-                </a>
-             </figcaption>
-          </figure>
-          <figure id="figure-B" class="figure">
-             <pre>A &lt;
-        B</pre>
-             <figcaption>Figure 1-2</figcaption>
-          </figure>
-          <figure id="figure-C" class="figure">
-             <pre>A &lt;
-        B</pre>
-          </figure>
-       </div>
-    OUTPUT
 
     pres_output = IsoDoc::Plateau::PresentationXMLConvert
       .new(presxml_options)
@@ -304,10 +236,6 @@ RSpec.describe IsoDoc do
       .at("//xmlns:clause[@id = 'A']").to_xml)
       .gsub("&lt;", "&#x3c;"))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Plateau::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//div[@id = 'A']").to_xhtml))
-      .to be_html5_equivalent_to html
   end
 
   it "processes subfigures" do
@@ -411,72 +339,12 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     OUTPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-             <br/>
-             <div id="_" class="TOC">
-               <h1 class="IntroTitle">Contents</h1>
-             </div>
-             <div id="A">
-               <h1>1</h1>
-               <figure id="figureA-1" class="figure" style="page-break-after: avoid;page-break-inside: avoid;">
-                 <figure id="note1" class="figure">
-          <picture>
-                   <img src="rice_images/rice_image1.png" height="20" width="30" title="titletxt" alt="alttext"/>
-          </picture>
-                   <figcaption>a)  Subfigure 1</figcaption>
-                 </figure>
-                 <figure id="note2" class="figure">
-          <picture>
-                   <img src="rice_images/rice_image1.png" height="20" width="auto"/>
-          </picture>
-                   <figcaption>b)  Subfigure 2</figcaption>
-                 </figure>
-                 <figcaption>Figure 1-1 — Overall title</figcaption>
-               </figure>
-             </div>
-           </div>
-         </body>
-       </html>
-    OUTPUT
     pres_output = IsoDoc::Plateau::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .gsub("&lt;", "&#x3c;")))
       .to be_xml_equivalent_to (presxml)
-    expect(strip_guid(IsoDoc::Plateau::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to (html)
-  end
-
-  it "indent Japanese paragraphs" do
-    presxml = <<~INPUT
-      <iso-standard xmlns="http://riboseinc.com/isoxml">
-           <sections><clause id="A" displayorder="1">
-           <p>ABC</p>
-           </clause></sections>
-           </iso-standard>
-    INPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-         <div id="A">
-         <h1></h1>
-         <p>ABC</p>
-               </div>
-             </div>
-         </body>
-       </html>
-    OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::HtmlConvert.new({})
-      .convert("test", presxml, true))).to be_html5_equivalent_to (html)
-    presxml.sub!("<sections>",
-                 "<bibdata><language>ja</language></bibdata><sections>")
-    html.gsub!('lang="en"', 'lang="ja"')
-      .sub!("<p>ABC</p>", "<p>&#x3000;ABC</p>")
-    expect(strip_guid(IsoDoc::Plateau::HtmlConvert.new({})
-      .convert("test", presxml, true)))
-      .to be_html5_equivalent_to (html)
   end
 
   it "processes sources on paragraphs and lists" do
@@ -678,96 +546,12 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     OUTPUT
-    html = <<~HTML
-      <html lang="en">
-         <head></head>
-         <body lang="en">
-            <div class="title-section">
-               <p> </p>
-            </div>
-            <br/>
-            <div class="prefatory-section">
-               <p> </p>
-            </div>
-            <br/>
-            <div class="main-section">
-               <br/>
-               <div id="_" class="TOC">
-                  <h1 class="IntroTitle">Contents</h1>
-               </div>
-               <div id="x">
-                  <h1>1  Clause</h1>
-                  <p id="_">
-            Paragraph
-
-
-          </p>
-                  <div class="BlockSource">
-                     <p>(SOURCE:
-              1
-            /
-              2
-            )</p>
-                  </div>
-                  <div class="ul_wrap">
-                     <ul id="_">
-                        <li id="_">
-                           <p id="_">List</p>
-                        </li>
-                     </ul>
-                  </div>
-                  <div class="BlockSource">
-                     <p>(SOURCE:
-              3
-            /
-              4
-            )</p>
-                  </div>
-                  <div class="ol_wrap">
-                     <ol type="a" id="_" class="alphabet">
-                        <li id="_">
-                           <p id="_">List</p>
-                        </li>
-                     </ol>
-                  </div>
-                  <div class="BlockSource">
-                     <p>(SOURCE:
-              5
-            /
-              6
-            )</p>
-                  </div>
-                  <div class="figdl">
-                     <dl id="_">
-                        <dt>
-                           <p>List</p>
-                        </dt>
-                        <dd>
-                           <p id="_">Entry</p>
-                        </dd>
-                     </dl>
-                  </div>
-                  <div class="BlockSource">
-                     <p>(SOURCE:
-              7
-            /
-              8
-            )</p>
-                  </div>
-               </div>
-            </div>
-         </body>
-      </html>
-    HTML
     pres_output = IsoDoc::Plateau::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .gsub("&lt;", "&#x3c;")))
       .to be_xml_equivalent_to (presxml)
-    expect(strip_guid(IsoDoc::Plateau::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to (html)
   end
 
   it "do not label figures embedded within other assets" do

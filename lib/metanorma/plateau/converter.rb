@@ -66,12 +66,15 @@ module Metanorma
 
       def metadata_stage(node, xml); end
 
+      # HTML comes from the document-model engine (metanorma-core); the old
+      # IsoDoc HTML converter is removed.
       def html_converter(node)
-        if node.nil?
-          IsoDoc::Plateau::HtmlConvert.new({})
-        else
-          IsoDoc::Plateau::HtmlConvert.new(html_extract_attributes(node))
-        end
+        Metanorma::Core::Isodoc.create(
+          :plateau, presxml: false, html_engine: :document,
+                lang: node&.attr("language") || "en",
+                script: (node && html_extract_attributes(node)[:script]) ||
+                  "Latn"
+        )
       end
 
       def pdf_converter(node)
