@@ -30,6 +30,7 @@ instance PlateauLabelStyle < LabelStyle {
     "id:annex_table_labeller",
     "id:note_labeller",
     "id:example_labeller",
+    "id:table_example_labeller",
     "id:formula_labeller",
     "id:annex_formula_labeller",
     "id:list_labeller",
@@ -101,7 +102,8 @@ instance PlateauLabelStyle < LabelStyle {
     SubclauseContext,
     AnnexContext,
     AnnexClauseContext,
-    ListContext
+    ListContext,
+    TableContext
   ]
 }
 
@@ -109,6 +111,13 @@ instance PlateauLabelStyle < LabelStyle {
 instance DocumentContext < LabelContext {
   name = "document"
   definition "Top-level document context for ISO/IEC documents"
+}
+
+// A table's own examples count from 1 inside it (isodoc nested_examples).
+instance TableContext < LabelContext {
+  name = "table"
+  parent = DocumentContext
+  definition "Context for the examples inside a table"
 }
 
 // Clause labeling
@@ -270,19 +279,20 @@ instance AnnexExampleLabeller < Labeller {
 
 // Figure labeling
 instance FigureLabelTemplate < LabelTemplate {
-  pattern = "{figure} %n"
+  pattern = "{figure} %pn-%n"
   definition "Template for local figure references in the main document"
 }
 
 instance FigureGlobalLabelTemplate < LabelTemplate {
-  pattern = "{figure} %n"
+  pattern = "{figure} %pn-%n"
   definition "Template for global figure references in the main document"
 }
 
 instance FigureLabeller < Labeller {
   id = "figure_labeller"
   sequence = DecimalNumericSequence
-  context = DocumentContext
+  context = ClauseContext
+  parent = ClauseLabeller
   type = "figure"
   template = FigureLabelTemplate
   global_template = FigureGlobalLabelTemplate
@@ -334,19 +344,20 @@ instance SubfigureLabeller < Labeller {
 
 // Table labeling
 instance TableLabelTemplate < LabelTemplate {
-  pattern = "{table} %n"
+  pattern = "{table} %pn-%n"
   definition "Template for local table references in the main document"
 }
 
 instance TableGlobalLabelTemplate < LabelTemplate {
-  pattern = "{table} %n"
+  pattern = "{table} %pn-%n"
   definition "Template for global table references in the main document"
 }
 
 instance TableLabeller < Labeller {
   id = "table_labeller"
   sequence = DecimalNumericSequence
-  context = DocumentContext
+  context = ClauseContext
+  parent = ClauseLabeller
   type = "table"
   template = TableLabelTemplate
   global_template = TableGlobalLabelTemplate
@@ -454,6 +465,16 @@ instance ExampleMultipleGlobalLabelTemplate < LabelTemplate {
     type = "element_count_gt"
     threshold = 1
   }
+}
+
+instance TableExampleLabeller < Labeller {
+  id = "table_example_labeller"
+  sequence = DecimalNumericSequence
+  context = TableContext
+  type = "example"
+  template = [ExampleSingleLabelTemplate, ExampleMultipleLabelTemplate]
+  global_template = [ExampleSingleGlobalLabelTemplate, ExampleMultipleGlobalLabelTemplate]
+  definition "Labeller for examples within a table"
 }
 
 instance ExampleLabeller < Labeller {
