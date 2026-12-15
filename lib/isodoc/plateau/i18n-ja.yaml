@@ -12,6 +12,12 @@ punct:
   biblio-field-delimiter: "　"
   biblio-terminator: ""
   comma: 、
+# Plateau is a government document (MLIT): its reading comma is 、 (公用文),
+# not the JIS Z 8301 ，, which the isodoc Japanese pack binds by default.
+punct:
+  binding:
+    profile: jpn-Jpan
+    variant: koumbun
 date_format:
   default:
     year:       "%EY[numeric]年"
