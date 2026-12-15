@@ -4,6 +4,11 @@ doctype_dict:
   annex: 別冊
   technical-report: 技術資料
 punct:
+  # Plateau is a government document (MLIT): its reading comma is 、 (公用文),
+  # not the JIS Z 8301 ，, which the isodoc Japanese pack binds by default.
+  binding:
+    profile: jpn-Jpan
+    variant: koumbun
   open-title: 「
   close-title: 」
   open-secondary-title:  『
