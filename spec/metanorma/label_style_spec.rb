@@ -10,13 +10,13 @@ RSpec.describe "the metanorma-plateau LADL label-style profile" do
   end
 
   it "loads through Kaleidl.load_profile" do
-    profile = Kaleidl.load_profile(profile_path)
+    profile = Kaleidl.load_profile(profile_path).to_h
     style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
     expect(style["properties"]["name"]).to eq("Plateau Label Style")
   end
 
   describe "isodoc numbering conventions" do
-    let(:instances) { Kaleidl.load_profile(profile_path)["instances"] }
+    let(:instances) { Kaleidl.load_profile(profile_path).to_h["instances"] }
 
     def instance(name)
       instances.find { |i| i["name"] == name }["properties"]
