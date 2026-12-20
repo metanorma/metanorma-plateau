@@ -6,5 +6,4 @@
 # stale pins no longer resolve against metanorma-iso's floors.
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-jis", github: "metanorma/metanorma-jis", branch: "main"
-gem "metanorma-utils", github: "metanorma/metanorma-utils", branch: "main"
 # JIS CitationStyle ships in the consolidated relaton 3.1.1
