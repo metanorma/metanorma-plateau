@@ -7,6 +7,7 @@ module Metanorma
                        error: "%s is not a recognised document type",
                        severity: 2 },
       }.freeze
+      Ractor.make_shareable(PLATEAU_LOG_MESSAGES)
       # rubocop:enable Naming/VariableNumber
 
       def log_messages
