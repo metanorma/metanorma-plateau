@@ -318,7 +318,9 @@ module Metanorma
         def add_references(container, node, normative:, top_level: false)
           references = build_references_model(node, normative: normative,
                                                        top_level: top_level)
-          if container.is_a?(CORE::DocumentElement)
+          if container.is_a?(CORE::DocumentElement) ||
+              container.equal?(@root) ||
+              container.class.attributes.key?(:bibdata)
             @root.bibliography ||= S::BibliographySection.new
             @root.bibliography.references =
               Array(@root.bibliography.references) + [references]
