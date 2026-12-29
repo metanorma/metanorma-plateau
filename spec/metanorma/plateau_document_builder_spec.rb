@@ -92,6 +92,21 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     expect(xml).not_to include("次に掲げる引用規格")
   end
 
+  it "adds the terms boilerplate at a root terms section" do
+    xml = compile_model(HEADER + <<~ADOC)
+
+      == Terms and definitions
+
+      === 地物
+
+      実世界の現象の抽象概念。
+    ADOC
+
+    expect(xml).to include("<terms")
+    expect(xml).to include("この規格で用いる主な用語")
+    expect(xml).to include('anchor="term-地物"')
+  end
+
   it "keeps the terms wrapper clause and does not add nested terms boilerplate" do
     xml = compile_model(HEADER + <<~ADOC)
 
