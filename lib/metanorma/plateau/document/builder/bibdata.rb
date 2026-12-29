@@ -33,6 +33,9 @@ module Metanorma
           end
 
           LANGS = %w[ja en].freeze
+          # Legacy bibdata serializes the English title set before the
+          # Japanese one, independent of the document language.
+          TITLE_LANGS = %w[en ja].freeze
           DEFAULT_PUBLISHER = "MLIT"
           DEFAULT_DOCTYPE = "technical-report"
           PUBLISHER_NAMES = {
@@ -103,7 +106,7 @@ module Metanorma
           # from its components, the component titles, and the title-number
           # prefixes.
           def titles
-            LANGS.each_with_object([]) do |lang, list|
+            TITLE_LANGS.each_with_object([]) do |lang, list|
               add_title(list, full_title(lang), lang, "main")
               %w(intro main part).each do |component|
                 add_title(list, attr("title-#{component}-#{lang}"), lang,

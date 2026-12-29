@@ -16,6 +16,7 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     :copyright-year: 2026
     :language: ja
     :title-main-ja: 用語テスト
+    :title-main-en: Terminology test
     :publisher: 国土交通省　都市局
     :sponsor: （協力）内閣府　地方創生推進事務局
     :doctype: handbook
@@ -55,6 +56,8 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     ADOC
 
     expect(xml).to include('flavor="plateau"')
+    expect(xml.index('<title language="en" type="main">')).to be <
+      xml.index('<title language="ja" type="main">')
     expect(xml).to include('<docidentifier type="PLATEAU" primary="true">PLATEAU 7</docidentifier>')
     expect(xml).to include("<doctype>handbook</doctype>")
     expect(xml).to include("<language>ja</language>")
