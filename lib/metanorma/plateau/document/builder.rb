@@ -67,8 +67,6 @@ module Metanorma
 
         COLOPHON_TEMPLATE = File.expand_path("../colophon.adoc", __dir__)
 
-        SPAN_MACRO = /span:([\w-]+)\[([^\]]*)\]/
-
         def build_body(root, body)
           prefetch_bibliography(body)
 
@@ -460,7 +458,6 @@ module Metanorma
           rendered = Liquid::Template.parse(
             File.read(COLOPHON_TEMPLATE, encoding: "UTF-8"),
           ).render(colophon_variables(root))
-          rendered = colophon_source(rendered)
           core = ::Metanorma::Document::Builder::Source.parse(
             rendered, format: :asciidoc, resolve_includes: false,
           )
@@ -478,23 +475,6 @@ module Metanorma
           end
           colophon.clause = [clause]
           colophon
-        end
-
-        # A template paragraph whose fields all render empty leaves its
-        # `[[anchor]]` line followed by a blank line; the legacy Asciidoctor
-        # parse drops that anchor, while Ceradoc would keep it as literal
-        # text. Drop the anchor line before parsing.
-        def colophon_source(rendered)
-          lines = rendered.lines
-          out = []
-          lines.each_with_index do |line, index|
-            if /\A\s*\[\[[^\]]+\]\]\s*\z/.match?(line)
-              following = lines[index + 1]
-              next if following.nil? || following.strip.empty?
-            end
-            out << line
-          end
-          out.join
         end
 
         def colophon_nodes(core)
@@ -522,37 +502,8 @@ module Metanorma
           )
           anchor = node.id.to_s
           model.anchor = anchor unless anchor.empty?
-          colophon_inline(model, node, path)
+          inline_content(model, node, path)
           model
-        end
-
-        # The colophon template's inline content: the `span:class[text]`
-        # macro (the edition span) and the surrounding text.
-        def colophon_inline(paragraph, node, path)
-          Array(node.children).each_with_index do |child, index|
-            if child.is_a?(CORE::TextContent)
-              colophon_text(paragraph, child.text.to_s)
-            else
-              inline(paragraph, child, "#{path}/#{index}")
-            end
-          end
-        end
-
-        def colophon_text(paragraph, text)
-          rest = text
-          loop do
-            match = SPAN_MACRO.match(rest)
-            break unless match
-
-            before = rest[0, match.begin(0)]
-            append(paragraph, "#text", smart_text(before)) unless before.empty?
-            span = C::Inline::SpanElement.new(class_attr: match[1])
-            inner = smart_text(match[2])
-            append(span, "#text", inner) unless inner.empty?
-            append(paragraph, "span", span)
-            rest = rest[match.end(0)..].to_s
-          end
-          append(paragraph, "#text", smart_text(rest)) unless rest.empty?
         end
 
         def colophon_variables(root)

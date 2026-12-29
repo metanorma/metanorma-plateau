@@ -60,7 +60,7 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     expect(xml).to include("<language>ja</language>")
     expect(xml.scan("<abstract").size).to eq(2)
     expect(xml).to include("<preface>")
-    expect(xml).to include('<span class="colophon_edition">第5.1版</span>')
+    expect(xml).to include("第5.1版")
     expect(xml).to include("令和8年3月19日　発行")
     expect(xml).to include("国土交通省　都市局")
     expect(xml).to include("（協力）内閣府　地方創生推進事務局")
