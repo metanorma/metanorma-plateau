@@ -437,14 +437,40 @@ module Metanorma
           clause.type = "terms"
           clause.obligation = terms.obligation
           clause.title = terms.title if terms.title
+          elements = terms_clause_elements(terms)
+          if elements.empty?
+            TERMS_CLAUSE_ELEMENTS.each do |element, attribute|
+              next unless terms.class.attributes.key?(attribute)
+
+              Array(terms.public_send(attribute)).each do |child|
+                append(clause, element, child)
+              end
+            end
+          else
+            elements.each { |element, child| append(clause, element, child) }
+          end
+          clause
+        end
+
+        # The wrapper clause keeps the terms element's document order (a
+        # nested terms section followed by a nonterminal clause, for
+        # instance); the model records it in element_order.
+        def terms_clause_elements(terms)
+          return [] if Array(terms.element_order).empty?
+
+          queues = {}
           TERMS_CLAUSE_ELEMENTS.each do |element, attribute|
             next unless terms.class.attributes.key?(attribute)
 
-            Array(terms.public_send(attribute)).each do |child|
-              append(clause, element, child)
-            end
+            items = Array(terms.public_send(attribute))
+            queues[element] = items unless items.empty?
           end
-          clause
+          Array(terms.element_order).filter_map do |entry|
+            queue = queues[entry.name.to_s]
+            next if queue.nil? || queue.empty?
+
+            [entry.name.to_s, queue.shift]
+          end
         end
 
         # ---- colophon -------------------------------------------------------

@@ -125,12 +125,19 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
       ===== 地物
 
       実世界の現象の抽象概念。
+
+      [.nonterm]
+      ==== 用語の利用例
+
+      本文。
     ADOC
 
     expect(xml).to include('type="terms"')
     expect(xml).to include("<terms")
     expect(xml).to include("本書では、以下の用語を使用する。")
     expect(xml).to include('anchor="term-地物"')
+    expect(xml).to include("用語の利用例")
+    expect(xml.index(">用語と定義<")).to be < xml.index(">用語の利用例<")
     expect(xml).not_to include("この規格で用いる主な用語")
   end
 
