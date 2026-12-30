@@ -486,6 +486,7 @@ module Metanorma
           rendered = Liquid::Template.parse(
             File.read(COLOPHON_TEMPLATE, encoding: "UTF-8"),
           ).render(colophon_variables(root))
+          rendered = strip_empty_anchor_lines(rendered)
           core = ::Metanorma::Document::Builder::Source.parse(
             rendered, format: :asciidoc, resolve_includes: false,
           )
@@ -503,6 +504,21 @@ module Metanorma
           end
           colophon.clause = [clause]
           colophon
+        end
+
+        # An empty colophon variable leaves its block anchor alone before
+        # the next anchor. The legacy Asciidoctor parser drops a dangling
+        # anchor; Ceradoc reads it as a literal paragraph, so drop the
+        # anchor line when its following content line is blank.
+        def strip_empty_anchor_lines(text)
+          lines = text.lines
+          lines.each_with_index.filter_map do |line, index|
+            stripped = line.strip
+            dangling = stripped.start_with?("[[") &&
+              stripped.end_with?("]]") &&
+              (index + 1 >= lines.size || lines[index + 1].strip.empty?)
+            line unless dangling
+          end.join
         end
 
         def colophon_nodes(core)

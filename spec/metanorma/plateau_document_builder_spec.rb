@@ -69,6 +69,24 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     expect(xml).to include("（協力）内閣府　地方創生推進事務局")
   end
 
+  it "omits empty colophon date and sponsor paragraphs" do
+    header = HEADER.lines.reject do |line|
+      line.start_with?(":published-date:", ":sponsor:")
+    end.join
+    xml = compile_model(header + <<~ADOC)
+
+      == 概要
+
+      本文。
+    ADOC
+
+    expect(xml).to include('anchor="_colophon_title"')
+    expect(xml).to include('anchor="_colophon_author"')
+    expect(xml).not_to include("_colophon_date_published")
+    expect(xml).not_to include("_colophon_sponsor")
+    expect(xml).not_to include("[_colophon")
+  end
+
   it "classifies an authored heading attribute and nests normative references" do
     xml = compile_model(HEADER + <<~ADOC)
 
