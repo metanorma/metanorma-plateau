@@ -658,6 +658,81 @@ module Metanorma
           para
         end
 
+        # The AsciiDoc column specifications (`[cols="2a,9a"]`, `^1a`)
+        # give the column's data cells the AsciiDoc cell style and the
+        # horizontal alignment when the cell carries no specifier of its
+        # own; header cells stay plain text as in the legacy front end.
+        COLUMN_ALIGNMENTS = {
+          "<" => "left", "^" => "center", ">" => "right",
+        }.freeze
+
+        def table(node, path)
+          apply_column_specs(node)
+          super
+        end
+
+        def apply_column_specs(node)
+          specs = Array(node.cols).map(&:to_s)
+          Array(node.rows).each do |row|
+            column = 0
+            Array(row.cells).each do |cell|
+              apply_column_spec(cell, specs[column].to_s, row)
+              column += cell.colspan.to_i.positive? ? cell.colspan.to_i : 1
+            end
+          end
+        end
+
+        def apply_column_spec(cell, spec, row)
+          return if spec.empty?
+
+          alignment = COLUMN_ALIGNMENTS[
+            spec.sub(/\A\.[<^>]/, "")[/[<>^]/]
+          ]
+          cell.alignment ||= alignment if alignment
+          return if cell.header || row.header || !cell.style.to_s.empty?
+
+          cell.style = "asciidoc" if spec[/([a-z])\z/, 1] == "a"
+        end
+
+        # A multi-block AsciiDoc cell arrives as one text run carrying the
+        # cell's blank lines and block markup; parse it into the cell's
+        # blocks, as the legacy front end builds them.
+        CELL_BLOCK_STYLES = %w[asciidoc a literal l verse v].freeze
+
+        def table_cell_content(td, cell, path)
+          header = td.is_a?(C::Tables::HeaderTableCell)
+          if !header && CELL_BLOCK_STYLES.include?(cell.style.to_s) &&
+             (blocks = parsed_cell_blocks(cell))
+            blocks.each_with_index do |child, index|
+              block(td, child, "#{path}/blocks/#{index}")
+            end
+            return
+          end
+          super
+        end
+
+        def parsed_cell_blocks(cell)
+          children = Array(cell.children)
+          return nil unless children.size == 1 &&
+            children.first.is_a?(CORE::TextContent)
+
+          text = children.first.text.to_s
+          return nil unless block_structured_cell_text?(text)
+
+          core = ::Metanorma::Document::Builder::Source.parse(
+            text, format: :asciidoc
+          )
+          blocks = Array(core.children).reject do |child|
+            child.is_a?(CORE::HeaderElement) || comment?(child)
+          end
+          blocks.empty? ? nil : blocks
+        end
+
+        def block_structured_cell_text?(text)
+          text.include?("\n\n") ||
+            text.match?(/(?:\A|\n)(?:\[[^\]\n]+\]|\.\s+\S|\*+\s+\S|NOTE:)/)
+        end
+
         # Comments are not document content: skip them wherever a block
         # iterates children (the inherited ISO terms builder does not).
         # OGC-style requirement blocks become requirement/recommendation/
@@ -891,6 +966,28 @@ module Metanorma
           return nil if @suppress_ids
 
           super
+        end
+
+        # Ceradoc generates a section id from the title alone when a section
+        # comes from a resolved include outside the document tree; core's
+        # generated-id check assumes parent-qualified title ids. Treat the
+        # title-only generated ids as generated too, so repeated headings in
+        # resolved includes are not read as authored anchors and do not fail
+        # the duplicate-ID check.
+        def generated_section_ids(document)
+          ids = Array(super)
+          walk = lambda do |node|
+            Array(node.children).grep(CORE::SectionElement).each do |section|
+              title_only = CORE::IdGenerator.generate_from_title(
+                section.title, parent_id: nil
+              )
+              ids << section.id if section.id &&
+                section.id.to_s == title_only.to_s
+              walk.call(section)
+            end
+          end
+          walk.call(document)
+          ids.uniq
         end
 
         def with_suppressed_ids

@@ -192,4 +192,44 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     expect(xml).to include('anchor="/rec/gm/1"')
     expect(xml).to include("<recommendation")
   end
+
+  it "builds repeated headings from resolved includes with title-derived ids" do
+    Dir.mktmpdir("plateau-model-spec") do |dir|
+      File.write(File.join(dir, "child_a.adoc"), <<~ADOC)
+        ====== FacilityIdAttribute
+
+        参照。
+      ADOC
+      File.write(File.join(dir, "child_b.adoc"), <<~ADOC)
+        ====== FacilityIdAttribute
+
+        参照。
+      ADOC
+      source = File.join(dir, "document.adoc")
+      File.write(source, HEADER + <<~ADOC)
+
+        == 概要
+
+        [[sec_a]]
+        === 子セクションA
+
+        include::child_a.adoc[]
+
+        [[sec_b]]
+        === 子セクションB
+
+        include::child_b.adoc[]
+      ADOC
+      out = File.join(dir, "out")
+      FileUtils.mkdir_p(out)
+      compiler = Metanorma::Compile.new
+      compiler.compile(source, type: :plateau, extension_keys: [:xml],
+                               output_dir: out, agree_to_terms: true,
+                               install_fonts: false, novalid: true,
+                               base_dir: dir, frontend: :model)
+      expect(compiler.errors).to eq([])
+      xml = File.read(File.join(out, "document.xml"), encoding: "UTF-8")
+      expect(xml.scan("FacilityIdAttribute").size).to eq(2)
+    end
+  end
 end
