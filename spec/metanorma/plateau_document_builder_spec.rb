@@ -69,6 +69,24 @@ RSpec.describe Metanorma::Plateau::Document::Builder do
     expect(xml).to include("（協力）内閣府　地方創生推進事務局")
   end
 
+  it "reads header attributes across comments and keeps the coverpage image" do
+    header = HEADER + <<~ADOC
+      // parked note
+      :coverpage-image: images/coverpage.png
+    ADOC
+    xml = compile_model(header + <<~ADOC)
+
+      == 概要
+
+      本文。
+    ADOC
+
+    expect(xml).to include("<title language=\"ja\" type=\"main\">")
+    expect(xml).to include(
+      '<coverpage-image><image src="images/coverpage.png"/></coverpage-image>'
+    )
+  end
+
   it "omits empty colophon date and sponsor paragraphs" do
     header = HEADER.lines.reject do |line|
       line.start_with?(":published-date:", ":sponsor:")

@@ -984,6 +984,12 @@ module Metanorma
           super
         end
 
+        def block_id(path)
+          return nil if @suppress_ids
+
+          super
+        end
+
         # Ceradoc generates a section id from the title alone when a section
         # comes from a resolved include outside the document tree; core's
         # generated-id check assumes parent-qualified title ids. Treat the
