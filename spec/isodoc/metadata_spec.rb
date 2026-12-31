@@ -1,7 +1,7 @@
 require "spec_helper"
 require "nokogiri"
 
-RSpec.describe IsoDoc::Plateau::Metadata do
+RSpec.describe Metanorma::Plateau::Presentation::Metadata do
   let (:input) { <<~INPUT }
        <jis-standard type="semantic" version="#{Metanorma::Plateau::VERSION}" xmlns="https://www.metanorma.org/ns/plateau">
             <bibdata type="standard">
@@ -131,7 +131,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
   INPUT
 
   it "processes IsoXML metadata" do
-    c = IsoDoc::Plateau::XrefHost.new({})
+    c = Metanorma::Plateau::Presentation::XrefHost.new({})
     _ = c.convert_init(<<~INPUT, "test", false)
       <iso-standard xmlns="http://riboseinc.com/isoxml">
     INPUT
@@ -178,7 +178,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
         updateddate: "2000-01-01" }
     expect(metadata(c.info(Nokogiri::XML(input),
                            nil))).to eq output
-    c = IsoDoc::Plateau::XrefHost.new({})
+    c = Metanorma::Plateau::Presentation::XrefHost.new({})
     _ = c.convert_init(<<~INPUT, "test", false)
       <iso-standard xmlns="http://riboseinc.com/isoxml">
        <bibdata>
@@ -375,7 +375,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
          <sections> </sections>
       </jis-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
   .new(presxml_options)
   .convert("test", input, true))
   .sub(%r{<localized-strings>.*</localized-strings>}m, ""))
@@ -524,7 +524,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
          <sections> </sections>
       </jis-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
     .new(presxml_options)
     .convert("test", input.sub("<language>en</language>",
                                "<language>ja</language"), true))
@@ -559,7 +559,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
           </bibdata>
        </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .sub(%r{<localized-strings>.*</localized-strings>}m, ""))
@@ -580,7 +580,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
           </bibdata>
        </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input.sub!("<language>en</language>",
                                   "<language>ja</language"), true))
@@ -609,7 +609,7 @@ RSpec.describe IsoDoc::Plateau::Metadata do
          </bibdata>
       </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")

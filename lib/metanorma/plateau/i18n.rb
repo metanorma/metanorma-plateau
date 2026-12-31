@@ -1,10 +1,10 @@
 require "japanese_calendar"
 
-module IsoDoc
+module Metanorma
   module Plateau
-    class I18n < IsoDoc::Jis::I18n
+    class I18n < Metanorma::Jis::I18n
       def load_file(fname)
-        f = File.join(File.dirname(__FILE__), fname)
+        f = File.join(__dir__, "i18n", fname)
         File.exist?(f) ? YAML.load_file(f) : {}
       end
 

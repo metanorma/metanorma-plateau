@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "processes IsoXML bibliographies" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -763,7 +763,7 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -1208,7 +1208,7 @@ RSpec.describe IsoDoc do
          </fmt-footnote-container>
        </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input
       .sub("<language>en</language>", "<language>ja</language>"), true)
@@ -1353,7 +1353,7 @@ RSpec.describe IsoDoc do
       </bibliography>
       </iso-standard>
     INPUT
-    pres_output = Nokogiri::XML(IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Nokogiri::XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
     # The en CitationStyle pack joins creator lists on "and"; the ja pack
@@ -1379,7 +1379,7 @@ RSpec.describe IsoDoc do
       <formattedref>Aluffi P.、Anderson D.、Hering M.、Mustaţă M.、Payne S. （編）　『Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday』　「London Mathematical Society Lecture Note Series （N.S.）」　2022、巻1、7号、89～112頁</formattedref>
     OUTPUT
 
-    pres_output = Nokogiri::XML(IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Nokogiri::XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input
       .sub("<language>en</language>", "<language>ja</language>"), true))

@@ -1,7 +1,8 @@
-module IsoDoc
+module Metanorma
   module Plateau
+    module Presentation
     # ISO-default list numbering. The JIS flavor reopens
-    # IsoDoc::XrefGen::OlTypeProvider with its own scheme, and its
+    # Metanorma::Presentation::XrefGen::OlTypeProvider with its own scheme, and its
     # autoload can land after any same-module reopen (superclass
     # resolution during the Xref class body loads isodoc/jis/xref).
     # Prepending keeps the ISO scheme winning regardless of load order.
@@ -18,12 +19,12 @@ module IsoDoc
       end
     end
 
-    class Counter < IsoDoc::XrefGen::Counter
+    class Counter < Metanorma::Presentation::XrefGen::Counter
     end
 
-    class Xref < IsoDoc::Jis::Xref
+    class Xref < Metanorma::Jis::Presentation::Xref
       def initialize(lang, script, klass, i18n, options)
-        @iso = ::IsoDoc::Iso::Xref.new(lang, script, klass, i18n, options)
+        @iso = ::Metanorma::Iso::Presentation::Xref.new(lang, script, klass, i18n, options)
         super
       end
 
@@ -63,7 +64,7 @@ module IsoDoc
       end
 
       def hierarchical_figure_names(clauses, num)
-        c = IsoDoc::XrefGen::Counter.new
+        c = Metanorma::Presentation::XrefGen::Counter.new
         j = 0
         nodeSet(clauses).each do |clause|
           clause.xpath(ns(FIGURE_NO_CLASS)).noblank.each do |t|
@@ -81,7 +82,7 @@ module IsoDoc
         j = 0
         clause.xpath(ns(".//figure[@class][not(@class = 'pseudocode')]"))
           .noblank.each do |t|
-          c[t["class"]] ||= IsoDoc::XrefGen::Counter.new
+          c[t["class"]] ||= Metanorma::Presentation::XrefGen::Counter.new
           labelled_ancestor(t, %w(figure)) and next
           j = subfigure_increment(j, c[t["class"]], t)
           sublabel = j.zero? ? nil : "#{(j + 96).chr})"
@@ -107,7 +108,8 @@ refer_list)
   end
 end
 
-# After the class bodies above have resolved IsoDoc::Jis::Xref (and so
+# After the class bodies above have resolved Metanorma::Jis::Presentation::Xref (and so
 # loaded the JIS OlTypeProvider reopen), pin the ISO scheme.
-IsoDoc::XrefGen::Counter.prepend(IsoDoc::Plateau::OlTypeProvider)
-IsoDoc::Jis::Counter.prepend(IsoDoc::Plateau::OlTypeProvider)
+Metanorma::Presentation::XrefGen::Counter.prepend(Metanorma::Plateau::Presentation::OlTypeProvider)
+Metanorma::Jis::Presentation::Counter.prepend(Metanorma::Plateau::Presentation::OlTypeProvider)
+end

@@ -10,11 +10,14 @@ end
 
 module Metanorma
   module Plateau::Document
-    # The PLATEAU documents ride the JIS document model: the flavor has
-    # no model of its own, and its converter descends from the JIS one.
-    Root = Metanorma::Jis::Document::Root
+    # The PLATEAU documents ride the JIS document model (the ISO sections
+    # vocabulary with the JIS annex commentary flag); a root class of their
+    # own selects the PLATEAU flavor's document builder.
   end
 end
+
+require_relative "document/root"
+require_relative "document/builder"
 
 require "metanorma-core"
 

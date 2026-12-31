@@ -1,10 +1,15 @@
 require_relative "init"
 
-module IsoDoc
+module Metanorma
   module Plateau
-    class PresentationXMLConvert < IsoDoc::Jis::PresentationXMLConvert
+    module Presentation
+    class XMLConvert < Metanorma::Jis::Presentation::XMLConvert
+
+      def presentation_xml_converter
+        self.class.new(language: @lang, script: @script)
+      end
       def initialize(options)
-        @iso = ::IsoDoc::Iso::PresentationXMLConvert.new(options)
+        @iso = ::Metanorma::Iso::Presentation::XMLConvert.new(options)
         super
       end
 
@@ -201,4 +206,5 @@ module IsoDoc
       include Init
     end
   end
+end
 end
