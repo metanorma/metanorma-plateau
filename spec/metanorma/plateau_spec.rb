@@ -546,6 +546,31 @@ RSpec.describe Metanorma::Plateau do
       .to be_xml_equivalent_to (output)
   end
 
+  it "preserves the source reference in Japanese terms boilerplate" do
+    input = <<~INPUT
+      #{ASCIIDOC_BLANK_HDR}
+      [heading=terms and definitions]
+      [source="jpgis_2014"]
+      == 用語と定義
+
+      === BIM
+
+      建築物情報モデル。
+
+      [bibliography]
+      == 参考文献
+
+      * [[[jpgis_2014,JPGIS 2014]]], 地理情報標準プロファイル
+    INPUT
+
+    xml = Nokogiri::XML(Asciidoctor.convert(input, *OPTIONS))
+    paragraph = xml.at("//xmlns:terms/xmlns:p[1]")
+    expect(paragraph.children.map(&:text)).to eq(
+      ["この規格で用いる主な用語及び定義は，次によるほか，", "", "による。"],
+    )
+    expect(paragraph.at("./xmlns:eref")["bibitemid"]).to eq("jpgis_2014")
+  end
+
   it "applies default requirement model" do
     input = <<~"INPUT"
       #{ASCIIDOC_BLANK_HDR}
