@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "liquid"
-require "isodoc/extended_date"
+require "metanorma/i18n/extended_date"
 require "metanorma/iso/document/builder"
 require "metanorma/iso/document/edition"
 require "metanorma/jis/document"
@@ -672,7 +672,7 @@ module Metanorma
           end
           return date if formats.values.all?(&:nil?)
 
-          ::IsoDoc::ExtendedDateFormatter.format_iso_date(
+          ::Metanorma::I18n::ExtendedDateFormatter.format_iso_date(
             date, lang: "ja", **formats
           )
         end
