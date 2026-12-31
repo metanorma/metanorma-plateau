@@ -411,8 +411,7 @@ module Metanorma
 
           items = Array(node.items).sort_by do |item|
             term = definition_item_term(item)
-            key = symbol_key(term)
-            [key.downcase, key, term.to_s]
+            [symbol_key(term), term.to_s]
           end
           ordered = node.dup
           ordered.items = items
@@ -425,10 +424,16 @@ module Metanorma
           terms.first.to_s
         end
 
+        # The legacy symbol_key ordering: punctuation and underscores sort
+        # after letters (colon prefix), digits sort last (thorn prefix),
+        # and the legacy case remapping folds capitals before lowercase.
         def symbol_key(term)
           term.to_s
             .gsub(/[\[\]{}<>()]/, "").gsub(/\s/m, "")
             .gsub(/[[:punct:]]|[_^]/, ":\\0").delete("`")
+            .gsub(/[0-9]+/, "þ\\0")
+            .tr("AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz",
+                "ABCFEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
         end
 
         # ---- terms ----------------------------------------------------------
