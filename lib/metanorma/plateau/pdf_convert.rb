@@ -1,9 +1,9 @@
 require_relative "presentation/base_convert"
-require "isodoc"
+require "metanorma/output"
 
 module Metanorma
   module Plateau
-    class PdfConvert < IsoDoc::XslfoPdfConvert
+    class PdfConvert < ::Metanorma::Output::XslfoConvert
       def presentation_xml_converter
         Presentation::XMLConvert.new(language: @lang, script: @script)
       end
