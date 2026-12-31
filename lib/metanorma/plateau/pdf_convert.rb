@@ -9,7 +9,7 @@ module Metanorma
       end
 
       def initialize(options)
-        @libdir = File.expand_path("../../isodoc/plateau", __dir__)
+        @libdir = File.expand_path("xsl", __dir__)
         super
       end
 
