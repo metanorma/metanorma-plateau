@@ -1,0 +1,32 @@
+<bibdata type="standard" schema-version="v1.5.6">
+  <title language="ja" script="Jpan" type="main">3D都市モデルのユースケース開発マニュアル</title>
+  <uri type="pdf">https://www.mlit.go.jp/plateau/file/libraries/doc/plateau_doc_0006_ver01.pdf</uri>
+  <docidentifier type="PLATEAU" primary="true">PLATEAU Handbook #06 第1.0版</docidentifier>
+  <docnumber>Handbook #06 第1.0版</docnumber>
+  <date type="published">
+    <on>2021-03-26</on>
+  </date>
+  <contributor>
+    <role type="publisher"/>
+    <organization>
+      <name language="ja" script="Jpan">国土交通省</name>
+      <name language="en" script="Latn">Japanese Ministry of Land, Infrastructure, Transport and Tourism</name>
+      <abbreviation>MLIT</abbreviation>
+    </organization>
+  </contributor>
+  <edition number="1.0">1.0</edition>
+  <abstract language="ja" script="Jpan">ユースケース開発のための基本的考え方・事例紹介・技術導入手順等のマニュアル</abstract>
+  <depiction scope="cover">
+    <image src="https://www.mlit.go.jp//plateau/uploads/2024/04/plateau_doc_0011_ver04.jpg" mimetype="image/jpeg"/>
+  </depiction>
+  <ext schema-version="v0.1.0">
+    <doctype>handbook</doctype>
+    <flavor>plateau</flavor>
+    <structuredidentifier type="Handbook">
+      <agency>PLATEAU</agency>
+      <docnumber>06</docnumber>
+      <edition>1.0</edition>
+    </structuredidentifier>
+    <filesize>10812148</filesize>
+  </ext>
+</bibdata>
