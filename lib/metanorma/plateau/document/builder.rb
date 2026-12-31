@@ -284,8 +284,20 @@ module Metanorma
           case child
           when CORE::SectionElement
             add_child_section(parent, child, path)
+          when CORE::BibliographyEntry
+            if parent.is_a?(S::StandardReferencesSection)
+              append(parent, "bibitem", resolve_entry(child))
+            else
+              block(parent, child, path)
+            end
           when CORE::Bibliography
-            add_references(parent, child, normative: false)
+            if parent.is_a?(S::StandardReferencesSection)
+              Array(child.entries).each do |entry|
+                append(parent, "bibitem", resolve_entry(entry))
+              end
+            else
+              add_references(parent, child, normative: false)
+            end
           else
             block(parent, child, path)
           end
@@ -349,6 +361,7 @@ module Metanorma
             references.references =
               renumber_references(sort_references(references.references))
           end
+          cleanup_references_section(references)
           references
         end
 
@@ -388,6 +401,34 @@ module Metanorma
         def sort_references(references)
           ::Metanorma::Document::BibliographySort
             .new(flavor: "plateau", node: @node).sort(references)
+        end
+
+        # The legacy plateau symbols_cleanup sorts a definitions list by
+        # its symbol key (case-insensitively, punctuation after the
+        # letter, digits last).
+        def definition_list_block(parent, node, path)
+          return super unless @in_definitions
+
+          items = Array(node.items).sort_by do |item|
+            term = definition_item_term(item)
+            key = symbol_key(term)
+            [key.downcase, key, term.to_s]
+          end
+          ordered = node.dup
+          ordered.items = items
+          super(parent, ordered, path)
+        end
+
+        def definition_item_term(item)
+          terms = Array(item.terms)
+          terms = [item.term] if terms.empty?
+          terms.first.to_s
+        end
+
+        def symbol_key(term)
+          term.to_s
+            .gsub(/[\[\]{}<>()]/, "").gsub(/\s/m, "")
+            .gsub(/[[:punct:]]|[_^]/, ":\\0").delete("`")
         end
 
         # ---- terms ----------------------------------------------------------
@@ -959,18 +1000,22 @@ module Metanorma
 
         # ---- overrides of ISO builder hooks ---------------------------------
 
-        # clause type resolved from the authored heading attribute (legacy
-        # sectiontype1 reads [heading=...] before the title).
-        def clause_type(node)
-          heading = attribute_value(node, "heading")
-          title = if heading && !heading.empty?
-                    heading.to_s.gsub(/\A"|"\z/, "")
-                  else
-                    section_title(node)
-                  end
+        # Legacy PLATEAU/ISO sectiontype_streamline only recognises the
+        # English streamline titles; a localized title stays a plain clause.
+        def title_clause_type(title)
           ::Metanorma::Document::ClauseTypes.default.type_for(
-            title, language: document_language,
+            title, language: document_language, languages: ["en"],
           )
+        end
+
+        # The legacy plateau termdef_cleanup moves each source citation
+        # into its preceding paragraph or list (legacy plateau Cleanup).
+        def source_host(previous)
+          return previous if previous.is_a?(C::Tables::TableBlock) ||
+            previous.is_a?(C::Paragraphs::ParagraphBlock) ||
+            previous.is_a?(C::Lists::List)
+
+          nil
         end
 
         def add_boilerplate(_root)
