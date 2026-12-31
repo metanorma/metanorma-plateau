@@ -1,6 +1,7 @@
-module IsoDoc
+module Metanorma
   module Plateau
-    class Metadata < IsoDoc::Jis::Metadata
+    module Presentation
+    class Metadata < Metanorma::Jis::Presentation::Metadata
       def docid(xml, _out)
         id = xml.at(ns("//bibdata/docidentifier[@type = 'PLATEAU']"))&.text or
           return
@@ -16,4 +17,5 @@ module IsoDoc
       end
     end
   end
+end
 end

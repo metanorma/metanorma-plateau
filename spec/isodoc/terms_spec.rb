@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Plateau do
+RSpec.describe Metanorma::Plateau do
   it "processes IsoXML terms" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -522,7 +522,7 @@ RSpec.describe IsoDoc::Plateau do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect((strip_guid(pres_output)))
       .to be_xml_equivalent_to (presxml)
@@ -991,7 +991,7 @@ RSpec.describe IsoDoc::Plateau do
        </iso-standard>
     OUTPUT
     input.sub!("<sections>", "<bibdata><language>ja</language></bibdata><sections>")
-    xml = Nokogiri::XML(IsoDoc::Plateau::PresentationXMLConvert.new(presxml_options)
+    xml = Nokogiri::XML(Metanorma::Plateau::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true))
     xml.at("//xmlns:localized-strings")&.remove
     expect((strip_guid(xml.to_xml)))
@@ -1538,7 +1538,7 @@ RSpec.describe IsoDoc::Plateau do
           </term>
        </terms>
     OUTPUT
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     pres_output = strip_guid(Nokogiri::XML(pres_output)
 .at("//xmlns:terms").to_xml)

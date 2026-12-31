@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Plateau do
+RSpec.describe Metanorma::Plateau do
   it "processes Japanese" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -490,7 +490,7 @@ RSpec.describe IsoDoc::Plateau do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -581,7 +581,7 @@ RSpec.describe IsoDoc::Plateau do
          </sections>
       </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .sub(%r{<localized-strings>.*</localized-strings>}m, ""))
@@ -1111,7 +1111,7 @@ RSpec.describe IsoDoc::Plateau do
           </annex>
        </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
        .new(presxml_options)
        .convert("test", input, true))
        .sub(%r{<localized-strings>.*</localized-strings>}m, ""))

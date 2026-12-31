@@ -229,7 +229,7 @@ RSpec.describe IsoDoc do
     # body id (fn:<id>, IsoDoc::Function::Footnotes#fn_body_id): the anchor
     # must target the body's actual fn:-prefixed id
 
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(Nokogiri::XML(pres_output)
@@ -339,7 +339,7 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -546,7 +546,7 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -737,7 +737,7 @@ RSpec.describe IsoDoc do
           </annex>
        </standard-document>
     OUTPUT
-    expect(strip_guid(IsoDoc::Plateau::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))

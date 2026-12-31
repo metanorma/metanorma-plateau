@@ -240,7 +240,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -448,7 +448,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -693,7 +693,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -983,7 +983,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -1258,7 +1258,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -1448,7 +1448,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -1680,7 +1680,7 @@ RSpec.describe IsoDoc do
            </p>
         </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml)))
@@ -1850,7 +1850,7 @@ RSpec.describe IsoDoc do
           </p>
        </foreword>
     OUTPUT
-    expect((strip_guid(Nokogiri.XML(IsoDoc::Plateau::PresentationXMLConvert
+    expect((strip_guid(Nokogiri.XML(Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input1, true))
       .at("//xmlns:foreword").to_xml)))

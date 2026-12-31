@@ -1,11 +1,12 @@
-require "isodoc"
+require "metanorma/presentation"
 require_relative "metadata"
-require_relative "i18n"
+require_relative "../i18n"
 require_relative "xref"
 require "metanorma-utils"
 
-module IsoDoc
+module Metanorma
   module Plateau
+    module Presentation
     module Init
       Hash.include Metanorma::Utils::Hash
 
@@ -29,4 +30,5 @@ module IsoDoc
       end
     end
   end
+end
 end

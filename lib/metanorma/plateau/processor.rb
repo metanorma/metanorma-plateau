@@ -50,10 +50,10 @@ module Metanorma
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, xml, nil, outname)
         when :pdf
-          IsoDoc::Plateau::PdfConvert.new(options)
+          Metanorma::Plateau::PdfConvert.new(options)
             .convert(inname, xml, nil, outname)
         when :presentation
-          IsoDoc::Plateau::PresentationXMLConvert.new(options)
+          Metanorma::Plateau::Presentation::XMLConvert.new(options)
             .convert(inname, xml, nil, outname)
         else
           super

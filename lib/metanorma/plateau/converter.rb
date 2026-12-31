@@ -81,17 +81,17 @@ module Metanorma
         return if node.attr("no-pdf")
 
         if node.nil?
-          IsoDoc::Plateau::PdfConvert.new({})
+          Metanorma::Plateau::PdfConvert.new({})
         else
-          IsoDoc::Plateau::PdfConvert.new(pdf_extract_attributes(node))
+          Metanorma::Plateau::PdfConvert.new(pdf_extract_attributes(node))
         end
       end
 
       def presentation_xml_converter(node)
         if node.nil?
-          IsoDoc::Plateau::PresentationXMLConvert.new({})
+          Metanorma::Plateau::Presentation::XMLConvert.new({})
         else
-          IsoDoc::Plateau::PresentationXMLConvert
+          Metanorma::Plateau::Presentation::XMLConvert
             .new(doc_extract_attributes(node)
             .merge(output_formats: ::Metanorma::Plateau::Processor.new
               .output_formats))

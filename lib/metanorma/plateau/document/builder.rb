@@ -11,10 +11,10 @@ require "metanorma/plateau/document"
 # pack (date formats, reference boilerplate) and the PLATEAU pack (published
 # date label, Japanese punctuation).
 JIS_PACK_DIR = $LOAD_PATH.filter_map do |path|
-  dir = File.expand_path("isodoc/jis", path)
+  dir = File.expand_path("metanorma/jis/i18n", path)
   dir if File.file?(File.join(dir, "i18n-en.yaml"))
 end.first
-PLATEAU_PACK_DIR = File.expand_path("../../../isodoc/plateau", __dir__)
+PLATEAU_PACK_DIR = File.expand_path("../i18n", __dir__)
 
 [JIS_PACK_DIR, PLATEAU_PACK_DIR].each do |dir|
   ::Metanorma::Document::Builder::Labels.register_pack_dir(dir) if dir

@@ -409,7 +409,7 @@ RSpec.describe IsoDoc do
     # The table-footnote reference hrefs are single-sourced with the
     # footnote body ids (fn:<id>, IsoDoc::Function::Footnotes#fn_body_id):
     # each anchor must target its body's actual fn:-prefixed id
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect((strip_guid(pres_output
@@ -728,7 +728,7 @@ RSpec.describe IsoDoc do
        </iso-standard>
     PRESXML
 
-    pres_output = IsoDoc::Plateau::PresentationXMLConvert
+    pres_output = Metanorma::Plateau::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect((strip_guid(pres_output

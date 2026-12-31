@@ -1,9 +1,10 @@
-require "isodoc"
+require "metanorma/presentation"
 require "metanorma-jis"
 require_relative "init"
 
-module IsoDoc
+module Metanorma
   module Plateau
+    module Presentation
     module BaseConvert
       def para_prefix(_node, out)
         @lang == "ja" and out << "&#x3000;"
@@ -37,4 +38,5 @@ module IsoDoc
       include Init
     end
   end
+end
 end
