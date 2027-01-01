@@ -69,7 +69,7 @@ module Metanorma
 
           labels = IsoDoc::Plateau::I18n
             .new(language, language == "ja" ? "Jpan" : "Latn").get
-          labels["published_date_labelled"].sub("%", published)
+          labels["published_date_labelled"].gsub("%") { published }
         end
 
         # The first date of a type is the one in the document language
