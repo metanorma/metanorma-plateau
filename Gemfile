@@ -21,4 +21,9 @@ gem "kaleidl", "~> 0.1" # LADL label-style profile engine (metanorma-document#21
 # the migrated chore branch serves until the post-migration release.
 gem "metanorma-jis", "~> 1.2.10"
 
+group :development do
+  gem "rubocop-rake", require: false
+  gem "rubocop-rspec", require: false
+end
+
 eval_gemfile("Gemfile.devel") rescue nil
