@@ -30,6 +30,8 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
   spec.add_dependency "metanorma-jis", ">= 1.1.6"
+  # The namespace scanner in 0.6.96 splits UTF-8 before Japanese term-source xrefs.
+  spec.add_dependency "moxml", "!= 0.6.96"
   spec.add_runtime_dependency "relaton", ">= 3.1.35"
 
   spec.add_development_dependency "debug"

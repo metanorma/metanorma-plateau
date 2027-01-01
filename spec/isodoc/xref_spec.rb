@@ -777,11 +777,11 @@ RSpec.describe IsoDoc do
        <term id="QQ2"/>
        </terms>
       </annex>
-        <bibliography><references normative="false" id="R" obligation="informative" normative="true">
+        <bibliography><references id="R" obligation="normative" normative="true">
          <title>Normative References</title>
        </references><clause id="S" obligation="informative">
          <title>Bibliography</title>
-         <references normative="false" id="T" obligation="informative" normative="false">
+         <references id="T" obligation="informative" normative="false">
          <title>Bibliography Subsection</title>
        </references>
        </clause>

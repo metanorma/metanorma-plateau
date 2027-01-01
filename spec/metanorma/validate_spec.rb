@@ -1,7 +1,13 @@
 require "spec_helper"
+require "json"
 require "relaton/iso"
 
 RSpec.describe Metanorma::Plateau do
+  let(:messages) do
+    JSON.parse(File.read("test.diagnostics.json")).fetch("diagnostics")
+      .map { |diagnostic| diagnostic.fetch("message") }
+  end
+
   it "Warns of illegal doctype" do
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
@@ -13,7 +19,7 @@ RSpec.describe Metanorma::Plateau do
 
       text
     INPUT
-    expect(File.read("test.err.html"))
+    expect(messages)
       .to include("standard is not a recognised document type")
   end
 
@@ -27,7 +33,8 @@ RSpec.describe Metanorma::Plateau do
       [align=mid-air]
       Para
     INPUT
-    expect(File.read("test.err.html"))
-      .to include('value of attribute "align" is invalid; must be equal to')
+    expect(messages).to include(
+      'value of attribute "align" is invalid; must be equal to "center", "justified", "left" or "right"',
+    )
   end
 end
