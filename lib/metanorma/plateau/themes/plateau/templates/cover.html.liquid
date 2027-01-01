@@ -1,0 +1,14 @@
+<section class="title-section" aria-label="Cover">
+  {% if publisher_name %}<p class="cover-publisher">{{ publisher_name | escape }}</p>{% endif %}
+  {% if doc_id %}<p class="cover-doc-id">{{ doc_id | escape }}</p>{% endif %}
+  {% if edition %}<p class="cover-doc-id cover-edition">{{ edition | escape }}</p>{% endif %}
+  {% if date %}<p class="cover-date">{{ date | escape }}</p>{% endif %}
+  {{ tc_html }}
+  {% if title %}<h1 class="cover-title" style="color: inherit">{{ title | escape }}</h1>{% endif %}
+  {% if other_title %}<p class="cover-title-other">{{ other_title | escape }}</p>{% endif %}
+  {% if doctype or stage %}<div class="coverpage-stage-block">
+    {% if doctype %}<span class="coverpage-stage">{{ doctype | escape }}</span>{% endif %}
+    {% if stage %}<p><span class="coverpage-maturity">{{ stage | escape }}</span></p>{% endif %}
+  </div>{% endif %}
+  {{ cover_notes_html }}{{ boilerplate_html }}
+</section>
