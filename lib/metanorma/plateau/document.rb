@@ -28,8 +28,8 @@ if defined?(Metanorma::Core::Flavors)
                                       model_root: Metanorma::Plateau::Document::Root,
                                       pubid_module: nil,
                                       renderers: { html: lambda do |_document, **_options|
-                                        require "metanorma/jis/html"
-                                        Metanorma::Jis::Html::Renderer
+                                        require "metanorma/plateau/html"
+                                        Metanorma::Plateau::Html::Renderer
                                       end },
                                     ))
 end
